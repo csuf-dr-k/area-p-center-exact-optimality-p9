@@ -1,0 +1,41 @@
+{
+  "anchor_count": 9,
+  "anchor_free_count": 0,
+  "archive_actual_radius": "0.230636927834523",
+  "archive_projected_radius": "0.230636927834523",
+  "archive_status": "ACQUIRED",
+  "best_lower_bound": null,
+  "best_upper_bound": "0.230636927834523",
+  "candidate_count": 0,
+  "elapsed_seconds": 168.866,
+  "exact_candidate": null,
+  "global_certificate": null,
+  "near_contact_min_normalized_margins": [
+    2.2901220481268595e-10,
+    2.2901220481268595e-10,
+    2.2901220481268595e-10
+  ],
+  "near_contact_statuses": [
+    "IMPROVABLE",
+    "IMPROVABLE",
+    "IMPROVABLE"
+  ],
+  "p": 9,
+  "projected_center_count": 0,
+  "radius_polynomial_guess": [
+    -144693,
+    -105222,
+    2836737,
+    1561390,
+    -742484,
+    2092303,
+    -2507492,
+    650633
+  ],
+  "refinement_status": "HIGH_PRECISION_HYPOTHESIS",
+  "reported_radius": "0.23063692777789",
+  "reported_radius_verified": false,
+  "research_status": "UNRESOLVED",
+  "stage": "COMPLETE",
+  "upper_bound_squared": "271135276250919735771932072914125756392734633348330577/5097160824025960388333292160000000000000000000000000000"
+}

@@ -1,0 +1,103 @@
+
+/-! # Part C: compact certificate encoding (ported from the p = 8 checker `P8LocC`)
+
+`runG` executes a list of decoded instructions.  `runD dec` reads packed natural numbers instead and decodes
+each one with `dec B n`, where `B` is the box on top of the stack.  Every step performs exactly the check and
+the stack update of `runG` for the decoded instruction (`stepOK`, `next`, `runG_cons`), so `runD` is sound for
+EVERY decoder (`runD_runG`, `runD_sound`).
+
+The compact decoder `decK` adds two single-side instructions that store only the changed side and its new value
+instead of the whole new rectangle (the unchanged sides are read from the current box):
+* tag 9, contraction of facility `i` with sample point `(px, py)`: fields `i` (4 bits at 4), side (2 bits at 8),
+  `px`, `py`, new value (32 bits at 10, 42, 74);
+* tag 10, anchor contraction of facility `k`: fields `k` (4 bits at 4), side (2 bits at 8), new value
+  (32 bits at 10).
+All other tags decode as in `decode3`. -/
+
+namespace P9X
+
+/-- The check of one instruction on the box it acts on (the Boolean conjunct of `runG`). -/
+def stepOK (T D Tn Td : ℕ) (acc : ℕ → Box9 → Bool) : Ins3 → Box9 → Bool
+  | .I (.W px py), B => inQN px py && allFar T D B px py
+  | .I (.E i), B => emptyN (B.get i)
+  | .I (.C i px py nb), B => inQN px py && othersFar T D B i px py && conValid T D (B.get i) px py nb
+  | .I (.S _ _ _), _ => true
+  | .L cs, B => leafF Tn Td B cs
+  | .R j, B => acc j B
+  | .N k, B => ancFar T D k (B.get k)
+  | .A k nb, B => conValid T D (B.get k) (ancN k).1 (ancN k).2 nb
+
+/-- The stack after one instruction (the recursive call of `runG`). -/
+def next : Ins3 → Box9 → List Box9 → List Box9
+  | .I (.C i _ _ nb), B, stk => B.set i nb :: stk
+  | .I (.S i ax m), B, stk => B.set i (lowerPart (B.get i) ax m) :: B.set i (upperPart (B.get i) ax m) :: stk
+  | .A k nb, B, stk => B.set k nb :: stk
+  | _, _, stk => stk
+
+theorem runG_cons (T D Tn Td : ℕ) (acc : ℕ → Box9 → Bool) (I : Ins3) (rest : List Ins3) (B : Box9)
+    (stk : List Box9) :
+    runG T D Tn Td acc (I :: rest) (B :: stk) =
+      (stepOK T D Tn Td acc I B && runG T D Tn Td acc rest (next I B stk)) := by
+  cases I with
+  | I I0 => cases I0 <;> simp [runG, stepOK, next]
+  | L cs => simp [runG, stepOK, next]
+  | R j => simp [runG, stepOK, next]
+  | N k => simp [runG, stepOK, next]
+  | A k nb => simp [runG, stepOK, next]
+
+/-- Stack machine over packed instructions, decoded with access to the current box. -/
+def runD (dec : Box9 → ℕ → Ins3) (T D Tn Td : ℕ) (acc : ℕ → Box9 → Bool) : List ℕ → List Box9 → Bool
+  | [], stk => stk.isEmpty
+  | _ :: _, [] => false
+  | n :: rest, B :: stk => stepOK T D Tn Td acc (dec B n) B && runD dec T D Tn Td acc rest (next (dec B n) B stk)
+
+theorem runD_runG (dec : Box9 → ℕ → Ins3) (T D Tn Td : ℕ) (acc : ℕ → Box9 → Bool) :
+    ∀ (ins : List ℕ) (stk : List Box9), runD dec T D Tn Td acc ins stk = true →
+      ∃ insG : List Ins3, runG T D Tn Td acc insG stk = true := by
+  intro ins
+  induction ins with
+  | nil => intro stk h; exact ⟨[], by simpa [runD, runG] using h⟩
+  | cons n rest ih =>
+      intro stk h
+      cases stk with
+      | nil => simp [runD] at h
+      | cons B stk =>
+          simp only [runD, Bool.and_eq_true] at h
+          obtain ⟨insG, hG⟩ := ih _ h.2
+          exact ⟨dec B n :: insG, by rw [runG_cons, h.1, hG]; rfl⟩
+
+/-- **Soundness for every decoder.** -/
+theorem runD_sound (dec : Box9 → ℕ → Ins3) (Ln Ld : ℕ) (hLd : 0 < Ld) (Goal : (Fin 9 → RealPoint) → Prop)
+    (acc : ℕ → Box9 → Bool) (hacc : ∀ j B, acc j B = true → Good Ln Ld Goal B) (ins : List ℕ) (B : Box9)
+    (h : runD dec (Ln ^ 2 * SC ^ 2) (Ld ^ 2) (Ln ^ 2) (Ld ^ 2) acc ins [B] = true) :
+    Good Ln Ld Goal B := by
+  obtain ⟨insG, hG⟩ := runD_runG dec _ _ _ _ acc ins [B] h
+  exact runG_sound Ln Ld hLd Goal acc hacc insG [B] hG B List.mem_cons_self
+
+/-- Replace one side (0: x0, 1: x1, 2: y0, 3: y1) of a rectangle. -/
+def setSide (b : NRect) (s v : ℕ) : NRect :=
+  match s with
+  | 0 => ⟨v, b.x1, b.y0, b.y1⟩
+  | 1 => ⟨b.x0, v, b.y0, b.y1⟩
+  | 2 => ⟨b.x0, b.x1, v, b.y1⟩
+  | _ => ⟨b.x0, b.x1, b.y0, v⟩
+
+/-- Compact decoder: single-side contraction (tag 9) and anchor contraction (tag 10); otherwise `decode3`. -/
+def decK (B : Box9) (n : ℕ) : Ins3 :=
+  match Nat.land n 15 with
+  | 9 => .I (.C (fac (fld4 n 4)) (fld n 10) (fld n 42)
+            (setSide (B.get (fac (fld4 n 4))) (Nat.land (Nat.shiftRight n 8) 3) (fld n 74)))
+  | 10 => .A (anc (fld4 n 4)) (setSide (B.get (anc (fld4 n 4))) (Nat.land (Nat.shiftRight n 8) 3) (fld n 10))
+  | _ => decode3 n
+
+/-- Packed runner with the compact decoder. -/
+def runC (T D Tn Td : ℕ) (acc : ℕ → Box9 → Bool) (ins : List ℕ) (stk : List Box9) : Bool :=
+  runD decK T D Tn Td acc ins stk
+
+theorem runC_sound (Ln Ld : ℕ) (hLd : 0 < Ld) (Goal : (Fin 9 → RealPoint) → Prop)
+    (acc : ℕ → Box9 → Bool) (hacc : ∀ j B, acc j B = true → Good Ln Ld Goal B) (ins : List ℕ) (B : Box9)
+    (h : runC (Ln ^ 2 * SC ^ 2) (Ld ^ 2) (Ln ^ 2) (Ld ^ 2) acc ins [B] = true) :
+    Good Ln Ld Goal B :=
+  runD_sound decK Ln Ld hLd Goal acc hacc ins B h
+
+end P9X

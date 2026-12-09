@@ -1,0 +1,31 @@
+# Lean build artifacts and caches
+/.lake/
+*.olean
+*.ilean
+*.olean.server
+*.olean.private
+*.ilean.server
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Local automation artifacts
+/.autonomy/checkpoints/
+/.autonomy/events.jsonl
+/.autonomy/lock
+
+# Redundant original handoff archive
+/P9_ExactGlobalOptimality_handoff.zip
+
+# Compiled C++ executables
+/discovery/loc9
+/discovery/loc9a
+/discovery/loc9h
+/discovery/loc9n
+/discovery/loc9q
+/discovery/loc9t
+
+# Preliminary computational artifacts
+/generators/full/skel.pkl
+/generators/pilot/gen.pkl

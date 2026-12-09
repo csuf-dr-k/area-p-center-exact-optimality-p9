@@ -1,0 +1,224 @@
+{
+"mu8_pos": [
+"rc"
+],
+"mu9_pos": [
+"rc"
+],
+"be1_7": [
+"ra",
+"rk",
+"orient",
+"F7"
+],
+"be1_8": [
+"rc",
+"rk",
+"orient",
+"F8"
+],
+"be2_4": [
+"rc",
+"rk",
+"orient",
+"F4"
+],
+"be2_7": [
+"rc",
+"rk",
+"orient",
+"F7"
+],
+"be4_0": [
+"rc",
+"rk",
+"orient",
+"F0"
+],
+"be4_4": [
+"rb",
+"rc",
+"orient",
+"F4"
+],
+"be5_3": [
+"rc",
+"rk",
+"F3"
+],
+"be5_4": [
+"rc",
+"F4"
+],
+"be5_7": [
+"rc",
+"F7"
+],
+"be6_0": [
+"rc",
+"F0"
+],
+"be6_3": [
+"rc",
+"F3"
+],
+"be6_4": [
+"rc",
+"F4"
+],
+"be7_3": [
+"rc",
+"F3"
+],
+"be7_6": [
+"rc",
+"F6"
+],
+"be7_7": [
+"rc",
+"F7"
+],
+"be8_6": [
+"ra",
+"rk",
+"orient",
+"F6"
+],
+"be8_8": [
+"ra",
+"orient",
+"F8"
+],
+"be9_5": [
+"ra",
+"orient",
+"F5"
+],
+"be9_6": [
+"ra",
+"rk",
+"orient",
+"F6"
+],
+"be10_1": [
+"rc",
+"F1"
+],
+"be10_3": [
+"rc",
+"F3"
+],
+"be10_6": [
+"rc",
+"F6"
+],
+"be11_0": [
+"rc",
+"F0"
+],
+"be11_2": [
+"rc",
+"F2"
+],
+"be11_3": [
+"rc",
+"F3"
+],
+"be12_1": [
+"rc",
+"F1"
+],
+"be12_2": [
+"rc",
+"F2"
+],
+"be12_3": [
+"rc",
+"rk",
+"F3"
+],
+"be13_0": [
+"rc",
+"rk",
+"orient",
+"F0"
+],
+"be13_2": [
+"rb",
+"rc",
+"orient",
+"F2"
+],
+"be15_1": [
+"ra",
+"rk",
+"orient",
+"F1"
+],
+"be15_5": [
+"rc",
+"rk",
+"orient",
+"F5"
+],
+"be16_1": [
+"rc",
+"rk",
+"orient",
+"F1"
+],
+"be16_2": [
+"rc",
+"rk",
+"orient",
+"F2"
+],
+"ve1_1": [
+"orient",
+"orient"
+],
+"ve2_1": [
+"orient",
+"orient"
+],
+"ve4_0": [
+"orient",
+"orient"
+],
+"ve8_0": [
+"orient",
+"orient"
+],
+"ve9_0": [
+"orient",
+"orient"
+],
+"ve13_0": [
+"orient",
+"orient"
+],
+"ve15_1": [
+"orient",
+"orient"
+],
+"ve16_1": [
+"orient",
+"orient"
+],
+"ce5_0": [
+"orient",
+"orient"
+],
+"ce5_1": [
+"orient",
+"orient"
+],
+"ce8_0": [
+"orient",
+"orient"
+],
+"ce8_1": [
+"orient",
+"orient"
+]
+}

@@ -1,0 +1,7 @@
+========================================
+Lean Theorem Audit
+File: Research/ExactOptimalityP9/cert/P9Cert/Final.lean
+Theorem: P9.L
+========================================
+'P9.L' depends on axioms: [propext, Classical.choice, Quot.sound]
+RESULT: PASSED (no unauthorized axioms)

@@ -1,0 +1,38 @@
+P9.main : (∃ (F : Fin 9 → P9.Pt), (∀ (i : Fin 9), F i ∈ P9.Q) ∧ P9.Cover P9.Q F P9.R9) ∧
+  (∀ (F : Fin 9 → P9.Pt) (r : ℝ), P9.Cover P9.Q F r → P9.R9 ≤ r) ∧
+    P9.rho 9 P9.Q = P9.R9 ∧ IsLeast {r : ℝ | ∃ (F : Fin 9 → P9.Pt), P9.Cover P9.Q F r} P9.R9
+P9.nonatt : ∀ (V : Finset P9.Pt), (∀ v ∈ V, v ∈ P9.Q) → P9.rho 9 ↑V < P9.rho 9 P9.Q
+P9.L : ∀ (F : Fin 9 → P9.Pt) (r : ℝ), P9.Cover P9.Q F r → P9.R9 ≤ r
+P9.U : ∃ (F : Fin 9 → P9.Pt), (∀ (i : Fin 9), F i ∈ P9.Q) ∧ P9.Cover P9.Q F P9.R9
+P9.N1 : ∀ (V : Finset P9.Pt), (∀ v ∈ V, v ∈ P9.Q) → P9.rho 9 ↑V < P9.R9
+def P9.sqd : P9.Pt → P9.Pt → ℝ :=
+fun (u v : P9.Pt) => (u.1 - v.1) ^ 2 + (u.2 - v.2) ^ 2
+def P9.Q : Set P9.Pt :=
+{x : P9.Pt | 0 ≤ x.1 ∧ x.1 ≤ 1 ∧ 0 ≤ x.2 ∧ x.2 ≤ 1}
+def P9.Cover : {p : ℕ} → Set P9.Pt → (Fin p → P9.Pt) → ℝ → Prop :=
+fun {p : ℕ} (S : Set P9.Pt) (F : Fin p → P9.Pt) (r : ℝ) => 0 ≤ r ∧ ∀ v ∈ S, ∃ (i : Fin p), P9.sqd v (F i) ≤ r ^ 2
+def P9.Feas : ℕ → Set P9.Pt → Set ℝ :=
+fun (p : ℕ) (S : Set P9.Pt) => {r : ℝ | ∃ (F : Fin p → P9.Pt), (∀ (i : Fin p), F i ∈ P9.Q) ∧ P9.Cover S F r}
+def P9.rho : ℕ → Set P9.Pt → ℝ :=
+fun (p : ℕ) (S : Set P9.Pt) => sInf (P9.Feas p S)
+def P9.R9 : ℝ :=
+√P9.tStar
+def P9.tStar : ℝ :=
+P9.xs 4
+def P9.xs : Fin 5 → ℝ :=
+Classical.choose P9.xs._proof_1
+P9.C0 : ∃! x : Fin 5 → ℝ, x ∈ P9.Bx ∧ P9.sys x = 0
+def P9.Bx : Set (Fin 5 → ℝ) :=
+{x : Fin 5 → ℝ | ∀ (i : Fin 5), |x i - ↑(P9.mQ i)| ≤ 1 / 10 ^ 20}
+def P9.sys : (Fin 5 → ℝ) → Fin 5 → ℝ :=
+fun (x : Fin 5 → ℝ) =>
+  ![P9.f1 (x 0) (x 1) (x 2) (x 3) (x 4), P9.f2 (x 0) (x 1) (x 2) (x 3) (x 4), P9.f3 (x 0) (x 1) (x 2) (x 3) (x 4),
+    P9.f4 (x 0) (x 1) (x 2) (x 3) (x 4), P9.g0 (x 0) (x 1) (x 2) (x 3)]
+def P9.mQ : Fin 5 → ℚ :=
+![1434279479829035245085390 / 10 ^ 25, 1387697896827959256213709 / 10 ^ 25, 1842181802793414222985732 / 10 ^ 25,
+  881077941472857645636994 / 10 ^ 25, 531933924740393514302257 / 10 ^ 25]
+'P9.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P9.nonatt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P9.N1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P9.U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P9.C0' depends on axioms: [propext, Classical.choice, Quot.sound]

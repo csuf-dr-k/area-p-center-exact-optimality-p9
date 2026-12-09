@@ -1,0 +1,24 @@
+import P9Cert.Final
+set_option pp.funBinderTypes true
+#check @P9.main
+#check @P9.nonatt
+#check @P9.L
+#check @P9.U
+#check @P9.N1
+#print P9.sqd
+#print P9.Q
+#print P9.Cover
+#print P9.Feas
+#print P9.rho
+#print P9.R9
+#print P9.tStar
+#print P9.xs
+#check @P9.C0
+#print P9.Bx
+#print P9.sys
+#print P9.mQ
+#print axioms P9.main
+#print axioms P9.nonatt
+#print axioms P9.N1
+#print axioms P9.U
+#print axioms P9.C0

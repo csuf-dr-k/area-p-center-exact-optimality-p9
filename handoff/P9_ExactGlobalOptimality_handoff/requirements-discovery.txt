@@ -1,0 +1,5 @@
+# Exact discovery/checking scripts
+sympy>=1.13
+# Optional stress seed regeneration only (not required for replay):
+# numpy
+# scipy
