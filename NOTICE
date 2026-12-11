@@ -1,0 +1,20 @@
+Original research of Pawel Kalczynski, Zvi Drezner, and Jack Brimberg (2026).
+
+Academic attribution and citation are provided in CITATION.cff.
+Copyright in original materials remains with the respective copyright holders.
+This notice does not impose additional license conditions.
+
+Original software, formal proof source, verification programs and computational
+certificates are licensed under Apache License 2.0 (LICENSE), to the extent
+copyright or other applicable rights exist and the licensors hold those rights.
+Original mathematical exposition and documentation (including Markdown, LaTeX
+and accompanying author-created PDFs) are licensed under CC BY 4.0
+International (LICENSE-DOCS). Source code embedded in documentation remains
+available under Apache-2.0.
+
+Third-party materials, dependencies, quotations, and material under separate
+terms are excluded from these grants; their existing notices and terms remain
+in force. No rights are claimed over mathematical facts, formulas or results
+as such. The research article's eventual license is a separate decision.
+
+Please cite the repository and, when available, the associated research note.

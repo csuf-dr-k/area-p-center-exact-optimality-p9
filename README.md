@@ -120,8 +120,7 @@ The complete certificate library is computationally
 expensive to build. The original build used parallel
 compilation and substantial memory resources.
 
-The standalone build configuration has not yet been
-tested. Complete certificate regeneration has not been
+The standalone build configuration passed the reported clean-room verification of the baseline commit. Complete certificate regeneration has not been
 tested in the standalone environment, and some historical
 generator scripts retain original workspace references.
 
@@ -241,8 +240,7 @@ for formal verification.
 The original successful compilation and axiom-audit records
 are supplied under the verification directories.
 
-Independent human mathematical review and compilation from
-a fresh clone of this curated repository remain pending.
+The baseline repository passed the reported clean-room compilation from a downloaded GitHub archive. Independent human mathematical review remains separate.
 
 ## Literature
 
@@ -264,3 +262,18 @@ Where available, the original unfiltered source manifests
 are retained under provenance/ for historical comparison.
 They may list intentionally omitted development materials.
 The active source manifests cover the retained source files.
+
+## Publication authors, citation and licensing
+
+Pawel Kalczynski and Zvi Drezner — College of Business and Economics,
+California State University-Fullerton, Fullerton, CA 92834, USA;
+Jack Brimberg — Dept. of Mathematics & Computer Science,
+Royal Military College of Canada, Kingston, ON, Canada.
+
+Please use [CITATION.cff](CITATION.cff) to cite this repository.
+Original software and formal proof sources are licensed under
+[Apache-2.0](LICENSE); original mathematical documentation under
+[CC BY 4.0](LICENSE-DOCS), subject to the scope and third-party exclusions
+in [NOTICE](NOTICE).
+
+The reported clean-room verification of the baseline commit passed; see [PROVENANCE.md](PROVENANCE.md). This is proof reverification, not a claim of complete historical certificate regeneration or independent referee review.

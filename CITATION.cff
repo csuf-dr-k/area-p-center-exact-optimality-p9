@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite this repository and the associated research note when using these results."
+title: "Exact Global Optimality and Finite Nonattainment for p = 9"
+type: software
+license: Apache-2.0
+authors:
+  - family-names: Kalczynski
+    given-names: Pawel
+    affiliation: "College of Business and Economics, California State University-Fullerton, Fullerton, CA 92834, USA"
+    email: pkalczynski@fullerton.edu
+  - family-names: Drezner
+    given-names: Zvi
+    affiliation: "College of Business and Economics, California State University-Fullerton, Fullerton, CA 92834, USA"
+    email: zdrezner@fullerton.edu
+  - family-names: Brimberg
+    given-names: Jack
+    affiliation: "Dept. of Mathematics & Computer Science, Royal Military College of Canada, Kingston, ON, Canada"
+    email: Jack.Brimberg@rmc.ca
+repository-code: "https://github.com/csuf-dr-k/area-p-center-exact-optimality-p9"
+keywords:
+  - p-center
+  - circle covering
+  - exact optimality
+  - finite nonattainment
+  - formal verification
+  - Lean
